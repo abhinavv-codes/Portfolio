@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021B1A" />
+      <stop offset="100%" stop-color="#010A0A" />
+    </linearGradient>
+    
+    <!-- Wave Grid Pattern -->
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#083E3B" stroke-width="0.8" stroke-opacity="0.2"/>
+    </pattern>
+
+    <!-- Glow Filter -->
+    <filter id="tealGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Strong Glow -->
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 2 0" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Neon Gradients -->
+    <linearGradient id="neonTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+    <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0575E6" />
+      <stop offset="100%" stop-color="#00F260" />
+    </linearGradient>
+    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f093fb" />
+      <stop offset="100%" stop-color="#f5576c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+
+  <!-- Organic Ocean Wave Lines -->
+  <path d="M-50,250 C150,150 250,350 450,250 C650,150 750,300 850,200" fill="none" stroke="#083E3B" stroke-width="1.5" stroke-opacity="0.3"/>
+  <path d="M-50,320 C100,200 300,420 500,300 C700,180 720,380 850,280" fill="none" stroke="#083E3B" stroke-width="1.5" stroke-opacity="0.2"/>
+
+  <!-- Science Analytics Circular HUD -->
+  <g transform="translate(180, 220)">
+    <circle cx="0" cy="0" r="130" fill="none" stroke="#064E4B" stroke-width="1" stroke-dasharray="8,8" />
+    <circle cx="0" cy="0" r="90" fill="none" stroke="#00f2fe" stroke-width="1" stroke-opacity="0.2" />
+    <!-- Reticle crosshair -->
+    <path d="M-140,0 L140,0 M0,-140 L0,140" stroke="#064E4B" stroke-width="1" stroke-opacity="0.3" />
+    <!-- Compass markers -->
+    <text x="0" y="-105" fill="#00f2fe" fill-opacity="0.4" font-family="monospace" font-size="8" text-anchor="middle">N 0.00</text>
+    <text x="0" y="112" fill="#00f2fe" fill-opacity="0.4" font-family="monospace" font-size="8" text-anchor="middle">S 180.00</text>
+  </g>
+
+  <!-- Microplastic Particle 1 (Teal Target - Fragment) -->
+  <g transform="translate(180, 160)">
+    <!-- Particle outline -->
+    <path d="M -15,-5 Q -5,-22 12,-15 Q 22,5 5,18 Q -10,22 -20,5 Z" fill="none" stroke="url(#neonTeal)" stroke-width="2" filter="url(#tealGlow)"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#00f2fe" stroke-width="1" stroke-dasharray="4,4" />
+    <text x="38" y="-10" fill="#fff" font-family="monospace" font-size="9" font-weight="bold">POLYETHYLENE // 96.1%</text>
+    <text x="38" y="2" fill="#00f2fe" font-family="monospace" font-size="8">SIZE: 1.42mm // TYPE: FRAGMENT</text>
+    <line x1="0" y1="0" x2="32" y2="-12" stroke="#00f2fe" stroke-width="1" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Microplastic Particle 2 (Magenta Target - Fiber) -->
+  <g transform="translate(480, 260)">
+    <!-- Curvy fiber line -->
+    <path d="M-25,-30 Q -5,-45 15,-20 T 35,-35" fill="none" stroke="url(#neonMagenta)" stroke-width="2.5" filter="url(#tealGlow)"/>
+    <rect x="-35" y="-55" width="85" height="45" fill="none" stroke="#f5576c" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="58" y="-45" fill="#fff" font-family="monospace" font-size="9" font-weight="bold">NYLON (FIBER) // 89.4%</text>
+    <text x="58" y="-33" fill="#f5576c" font-family="monospace" font-size="8">SIZE: 3.10mm // WARN: HIGH CONC</text>
+    <line x1="25" y1="-30" x2="52" y2="-45" stroke="#f5576c" stroke-width="1" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Scientific Analytics HUD Panel (Top Right) -->
+  <g transform="translate(480, 40)">
+    <rect width="280" height="150" fill="#011312" fill-opacity="0.85" stroke="#064E4B" stroke-width="1.5" />
+    <!-- Bar charts -->
+    <text x="15" y="22" fill="#00f2fe" font-family="monospace" font-size="9" font-weight="bold">CONCENTRATION METRICS</text>
+    <!-- Bar 1 -->
+    <text x="15" y="45" fill="#8892b0" font-family="monospace" font-size="8">Fragments</text>
+    <rect x="75" y="38" width="130" height="8" fill="#082A28" />
+    <rect x="75" y="38" width="95" height="8" fill="url(#neonTeal)" />
+    <text x="215" y="45" fill="#00f2fe" font-family="monospace" font-size="8">73%</text>
+
+    <!-- Bar 2 -->
+    <text x="15" y="65" fill="#8892b0" font-family="monospace" font-size="8">Fibers</text>
+    <rect x="75" y="58" width="130" height="8" fill="#082A28" />
+    <rect x="75" y="58" width="55" height="8" fill="url(#neonMagenta)" />
+    <text x="215" y="65" fill="#f5576c" font-family="monospace" font-size="8">42%</text>
+
+    <!-- Bar 3 -->
+    <text x="15" y="85" fill="#8892b0" font-family="monospace" font-size="8">Pellets</text>
+    <rect x="75" y="78" width="130" height="8" fill="#082A28" />
+    <rect x="75" y="78" width="110" height="8" fill="url(#neonGreen)" />
+    <text x="215" y="85" fill="#00F260" font-family="monospace" font-size="8">84%</text>
+
+    <!-- Scanner details -->
+    <path d="M 15 105 L 265 105" stroke="#083E3B" stroke-width="1"/>
+    <text x="15" y="125" fill="#8892b0" font-family="monospace" font-size="9">LAT: 30.038N // LON: 78.029E</text>
+    <text x="15" y="138" fill="#8892b0" font-family="monospace" font-size="9">MODEL: YOLOv8-SEG // TEMP: 18.2C</text>
+  </g>
+
+  <!-- Title Graphic -->
+  <text x="400" y="445" text-anchor="middle" fill="#fff" font-family="'Outfit', 'Segoe UI', sans-serif" font-size="28" font-weight="bold" filter="url(#strongGlow)" letter-spacing="3">COZMIC MICROPLASTIC</text>
+  <text x="400" y="470" text-anchor="middle" fill="#00f2fe" font-family="monospace" font-size="11" letter-spacing="1">AI ENVIRONMENTAL RESEARCH &amp; DETECTION</text>
+
+  <!-- HUD frame corner details -->
+  <path d="M 20 40 L 20 20 L 40 20" fill="none" stroke="#00f2fe" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 20 L 780 20 L 780 40" fill="none" stroke="#00f2fe" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 20 460 L 20 480 L 40 480" fill="none" stroke="#00f2fe" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 480 L 780 480 L 780 460" fill="none" stroke="#00f2fe" stroke-width="2" stroke-opacity="0.6"/>
+</svg>

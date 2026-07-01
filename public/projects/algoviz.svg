@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0c20" />
+      <stop offset="100%" stop-color="#060210" />
+    </linearGradient>
+    
+    <!-- Code Bracket Background Pattern -->
+    <pattern id="codePattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#25164f" stroke-width="0.8" stroke-opacity="0.25"/>
+    </pattern>
+
+    <!-- Glow Filters -->
+    <filter id="purpleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 2 0" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <linearGradient id="purpleNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="emeraldNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <rect width="800" height="500" fill="url(#codePattern)" />
+
+  <!-- Code Graphic Layout elements -->
+  <text x="35" y="45" fill="#4b5563" font-family="monospace" font-size="11">const visualizer = new SortingVisualizer({ speed: 50 });</text>
+  <text x="35" y="65" fill="#4b5563" font-family="monospace" font-size="11">visualizer.run(Algorithm.QUICKSORT);</text>
+
+  <!-- Array Bar chart representing sorting state -->
+  <g transform="translate(60, 200)">
+    <!-- Grid Base Line -->
+    <line x1="0" y1="150" x2="340" y2="150" stroke="#2a1b5c" stroke-width="2" />
+    
+    <!-- Bars of different heights -->
+    <rect x="5" y="70" width="18" height="80" fill="url(#purpleNeon)" rx="2" />
+    <rect x="30" y="40" width="18" height="110" fill="url(#purpleNeon)" rx="2" />
+    <rect x="55" y="90" width="18" height="60" fill="url(#purpleNeon)" rx="2" />
+    
+    <!-- Highlighting Swap bars -->
+    <rect x="80" y="20" width="18" height="130" fill="url(#cyanNeon)" rx="2" filter="url(#purpleGlow)" />
+    <text x="89" y="10" fill="#00f2fe" font-family="monospace" font-size="8" text-anchor="middle">i</text>
+    
+    <rect x="105" y="105" width="18" height="45" fill="url(#purpleNeon)" rx="2" />
+    <rect x="130" y="55" width="18" height="95" fill="url(#purpleNeon)" rx="2" />
+    
+    <rect x="155" y="10" width="18" height="140" fill="url(#cyanNeon)" rx="2" filter="url(#purpleGlow)" />
+    <text x="164" y="0" fill="#00f2fe" font-family="monospace" font-size="8" text-anchor="middle">j</text>
+    
+    <rect x="180" y="80" width="18" height="70" fill="url(#purpleNeon)" rx="2" />
+    
+    <!-- Selected Pivot Bar -->
+    <rect x="205" y="60" width="18" height="90" fill="url(#emeraldNeon)" rx="2" filter="url(#purpleGlow)" />
+    <text x="214" y="50" fill="#34d399" font-family="monospace" font-size="8" text-anchor="middle">PIVOT</text>
+    
+    <rect x="230" y="115" width="18" height="35" fill="url(#purpleNeon)" rx="2" />
+    <rect x="255" y="50" width="18" height="100" fill="url(#purpleNeon)" rx="2" />
+    <rect x="280" y="95" width="18" height="55" fill="url(#purpleNeon)" rx="2" />
+    <rect x="305" y="15" width="18" height="135" fill="url(#purpleNeon)" rx="2" />
+    
+    <!-- Swap Curved Arrow Indicator -->
+    <path d="M 98 170 Q 138 190 164 170" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,4" />
+    <polygon points="164,170 156,168 162,176" fill="#06b6d4" />
+    <text x="131" y="200" fill="#06b6d4" font-family="monospace" font-size="9" text-anchor="middle">swap(arr[i], arr[j])</text>
+  </g>
+
+  <!-- Graph Node Structure Visualization (Right side) -->
+  <g transform="translate(560, 260)">
+    <!-- Connecting Edges -->
+    <line x1="0" y1="0" x2="-80" y2="60" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.6" />
+    <line x1="0" y1="0" x2="80" y2="40" stroke="#a78bfa" stroke-width="2" stroke-opacity="0.6" />
+    <line x1="-80" y1="60" x2="-40" y2="-60" stroke="#4b5563" stroke-width="1.5" stroke-opacity="0.4" />
+    <line x1="80" y1="40" x2="20" y2="-80" stroke="#4b5563" stroke-width="1.5" stroke-opacity="0.4" />
+    <line x1="20" y1="-80" x2="-40" y2="-60" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.6" />
+    <line x1="0" y1="0" x2="20" y2="-80" stroke="#34d399" stroke-width="2" stroke-opacity="0.7" />
+
+    <!-- Node Circles -->
+    <circle cx="0" cy="0" r="18" fill="#1e1b4b" stroke="#3b82f6" stroke-width="3" filter="url(#purpleGlow)" />
+    <text x="0" y="4" fill="#fff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">A</text>
+
+    <circle cx="-80" cy="60" r="18" fill="#1e1b4b" stroke="#3b82f6" stroke-width="2" />
+    <text x="-80" y="64" fill="#8892b0" font-family="monospace" font-size="10" text-anchor="middle">B</text>
+
+    <circle cx="80" cy="40" r="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2" />
+    <text x="80" y="44" fill="#8892b0" font-family="monospace" font-size="10" text-anchor="middle">C</text>
+
+    <circle cx="20" cy="-80" r="18" fill="#1e1b4b" stroke="#34d399" stroke-width="3" filter="url(#purpleGlow)" />
+    <text x="20" y="-76" fill="#fff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">D</text>
+
+    <circle cx="-40" cy="-60" r="18" fill="#1e1b4b" stroke="#4b5563" stroke-width="2" />
+    <text x="-40" y="-56" fill="#8892b0" font-family="monospace" font-size="10" text-anchor="middle">E</text>
+    
+    <text x="0" y="110" fill="#a78bfa" font-family="monospace" font-size="10" text-anchor="middle">BFS / DFS TRAVERSAL</text>
+  </g>
+
+  <!-- HUD Code metrics panel -->
+  <rect x="430" y="30" width="330" height="90" fill="#090514" fill-opacity="0.85" stroke="#25164f" stroke-width="1.5" />
+  <text x="445" y="52" fill="#a78bfa" font-family="monospace" font-size="9">ALGORITHM PERFORMANCE</text>
+  <text x="445" y="72" fill="#8892b0" font-family="monospace" font-size="9">Time Complexity: O(N log N) [Quicksort]</text>
+  <text x="445" y="88" fill="#8892b0" font-family="monospace" font-size="9">Space Complexity: O(log N)</text>
+  <text x="445" y="104" fill="#34d399" font-family="monospace" font-size="9">State: SORTING_IN_PROGRESS...</text>
+
+  <!-- Title Graphic -->
+  <text x="400" y="445" text-anchor="middle" fill="#fff" font-family="'Outfit', 'Segoe UI', sans-serif" font-size="28" font-weight="bold" filter="url(#strongGlow)" letter-spacing="4">AlgoViz</text>
+  <text x="400" y="470" text-anchor="middle" fill="#a78bfa" font-family="monospace" font-size="11" letter-spacing="1">INTERACTIVE ALGORITHM VISUALIZATION PLATFORM</text>
+
+  <!-- HUD Borders -->
+  <path d="M 20 40 L 20 20 L 40 20" fill="none" stroke="#a78bfa" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 20 L 780 20 L 780 40" fill="none" stroke="#a78bfa" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 20 460 L 20 480 L 40 480" fill="none" stroke="#a78bfa" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 480 L 780 480 L 780 460" fill="none" stroke="#a78bfa" stroke-width="2" stroke-opacity="0.6"/>
+</svg>

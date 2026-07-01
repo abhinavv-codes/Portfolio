@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#110724" />
+      <stop offset="100%" stop-color="#04010b" />
+    </linearGradient>
+    
+    <!-- Dots Pattern -->
+    <pattern id="dotPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.5" fill="#4d1b7c" fill-opacity="0.3" />
+    </pattern>
+
+    <!-- Glow Filters -->
+    <filter id="purpleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="roseNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="violetNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#d946ef" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <rect width="800" height="500" fill="url(#dotPattern)" />
+
+  <!-- Editor Window mockup -->
+  <g transform="translate(80, 80)">
+    <rect width="640" height="300" fill="#0c041b" fill-opacity="0.9" stroke="#3c1066" stroke-width="1.5" rx="8" />
+    
+    <!-- Window Header -->
+    <rect width="640" height="40" fill="#070211" rx="8" />
+    <circle cx="20" cy="20" r="6" fill="#ef4444" />
+    <circle cx="40" cy="20" r="6" fill="#f59e0b" />
+    <circle cx="60" cy="20" r="6" fill="#10b981" />
+    <text x="320" y="25" fill="#a78bfa" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="semibold" text-anchor="middle">Write New Post - Full Stack Blog Editor</text>
+    
+    <!-- Editor Sidebar Mockup -->
+    <rect x="0" y="40" width="160" height="260" fill="#05010b" rx="2" />
+    <rect x="15" y="60" width="130" height="15" fill="#18072d" rx="4" />
+    <text x="25" y="71" fill="#ec4899" font-family="monospace" font-size="8"># spring-boot</text>
+    
+    <rect x="15" y="85" width="130" height="15" fill="#18072d" rx="4" />
+    <text x="25" y="96" fill="#8b5cf6" font-family="monospace" font-size="8"># postgresql</text>
+    
+    <rect x="15" y="110" width="130" height="15" fill="#18072d" rx="4" />
+    <text x="25" y="121" fill="#00f2fe" font-family="monospace" font-size="8"># react-hooks</text>
+
+    <!-- Main Text Editor Workspace -->
+    <!-- Title field -->
+    <text x="190" y="75" fill="#8b5cf6" font-family="monospace" font-size="9">Title:</text>
+    <rect x="230" y="62" width="380" height="20" fill="#05010b" stroke="#3c1066" stroke-width="1" rx="4" />
+    <text x="240" y="75" fill="#fff" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="semibold">How to design a scalable PostgreSQL schema with Hibernate</text>
+
+    <!-- Post Body mock lines -->
+    <text x="190" y="115" fill="#8b5cf6" font-family="monospace" font-size="9">Body:</text>
+    <rect x="230" y="102" width="380" height="135" fill="#05010b" stroke="#3c1066" stroke-width="1" rx="4" />
+    
+    <!-- Code Snippet representation -->
+    <rect x="245" y="115" width="350" height="105" fill="#020005" rx="4" />
+    <text x="260" y="132" fill="#34d399" font-family="monospace" font-size="9">@Entity</text>
+    <text x="260" y="148" fill="#34d399" font-family="monospace" font-size="9">@Table(name = "posts")</text>
+    <text x="260" y="164" fill="#a78bfa" font-family="monospace" font-size="9">public class Post {</text>
+    <text x="280" y="180" fill="#f43f5e" font-family="monospace" font-size="9">@Id @GeneratedValue</text>
+    <text x="280" y="196" fill="#fff" font-family="monospace" font-size="9">private Long id;</text>
+    <text x="260" y="212" fill="#a78bfa" font-family="monospace" font-size="9">}</text>
+
+    <!-- Footer Controls -->
+    <rect x="520" y="255" width="90" height="28" fill="url(#violetNeon)" rx="14" filter="url(#purpleGlow)" />
+    <text x="565" y="272" fill="#fff" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Publish</text>
+    
+    <rect x="420" y="255" width="90" height="28" fill="#18072d" stroke="#3c1066" stroke-width="1" rx="14" />
+    <text x="465" y="272" fill="#a78bfa" font-family="'Segoe UI', sans-serif" font-size="10" text-anchor="middle">Save Draft</text>
+  </g>
+
+  <!-- Title Graphic -->
+  <text x="400" y="445" text-anchor="middle" fill="#fff" font-family="'Outfit', 'Segoe UI', sans-serif" font-size="28" font-weight="bold" filter="url(#purpleGlow)" letter-spacing="4">Blog Platform</text>
+  <text x="400" y="470" text-anchor="middle" fill="#ec4899" font-family="monospace" font-size="11" letter-spacing="1">FULL-STACK Spring Boot &amp; React BLOGGING PLATFORM</text>
+
+  <!-- HUD borders -->
+  <path d="M 20 40 L 20 20 L 40 20" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 20 L 780 20 L 780 40" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 20 460 L 20 480 L 40 480" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M 760 480 L 780 480 L 780 460" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+</svg>
