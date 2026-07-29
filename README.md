@@ -119,7 +119,7 @@ Your live website will be hosted on a custom subdomain (e.g. `https://your-name.
 
 ---
 
-## 🔗 Useful Links
+## 🔗 Useful Link
 
 * [React Documentation](https://reactjs.org/)
 * [Tailwind CSS Docs](https://tailwindcss.com/)
